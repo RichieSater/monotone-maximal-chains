@@ -38,22 +38,10 @@ Increasing Unrefinable Chains}
 \begin{abstract}
 We answer negatively a question of Monakhov and Sokhor asking whether every
 finite group admits an unrefinable subgroup chain whose successive indices
-are nondecreasing. For every odd prime $p$, we construct a soluble subgroup
-$G_p\leq\operatorname{GL}_5(p)$ of order $2^6p^8$ for which no such chain
-exists. The construction adapts an example of Kohler and yields an explicit
-infinite family; its smallest member, $G_3$, has order $419904$. We determine
-the maximal-subgroup index spectra needed for the obstruction and the
-relevant conjugacy classes of maximal subgroups. In $G_p$, an increasing
-chain, read downward, is forced to begin with two steps of index $p^2$.
-After these steps the resulting subgroup has maximal-subgroup indices only
-$2$ and $p^4$. Since the downward indices must be nonincreasing, the
-$p^4$ option is excluded and all remaining steps would have index $2$.
-This would force a subgroup whose order is divisible by $p$ to be a
-$2$-group, a contradiction. The argument proves the result uniformly for
-all odd primes and does not depend on computation. We also give an explicit
-matrix realization for $p=3$ together with independent GAP verification of
-the relevant orders, maximal inclusions, conjugacy classes, and absence of
-an increasing chain.
+are nondecreasing. For every odd prime $p$, a soluble group of Kohler,
+realized as a subgroup $G_p\leq\operatorname{GL}_5(p)$ of order $2^6p^8$,
+admits no such chain. The proof does not depend on computation; the smallest
+case, $G_3$ of order $419904$, is also verified in GAP.
 \end{abstract}
 \maketitle
 
@@ -74,6 +62,16 @@ Monakhov and Sokhor asked the author whether every finite group has an
 increasing unrefinable chain. Finite nilpotent groups do: choose maximal
 chains in their Sylow subgroups and adjoin the Sylow factors in increasing
 order of the primes. Each step within a Sylow $q$-subgroup has index $q$.
+More generally, every finite supersoluble group $G$ has one. Let $q$ be the
+largest prime divisor of $\lvert G\rvert$. Then a Sylow $q$-subgroup $Q$ of
+$G$ is normal~\cite[Kap.~VI, \S9]{Huppert1967}, and by Schur--Zassenhaus it
+has a complement $K$. By induction, the supersoluble group $K$ has an
+increasing unrefinable chain, whose indices are primes less than $q$.
+Subgroups of supersoluble groups are supersoluble, and maximal subgroups of
+supersoluble groups have prime index~\cite[Kap.~VI, \S9]{Huppert1967}.
+Hence every unrefinable chain from $K$ to $G$ has all indices dividing
+$\lvert G:K\rvert=\lvert Q\rvert$, that is, equal to $q$. Combining the two
+chains gives an increasing unrefinable chain of $G$.
 Solubility alone, however, does not suffice.
 
 \begin{theorem}\label{thm:main}
@@ -82,11 +80,18 @@ $G_p\leq\operatorname{GL}_5(p)$ of order $2^6p^8$ with no increasing
 unrefinable subgroup chain.
 \end{theorem}
 
-The construction uses the $t=2$ case of Kohler's example
-\cite[Section~4, Theorem~4.1]{Kohler1964}, which shows that bounds on
-maximal-subgroup indices need not pass to subgroups. We give a matrix
-realization and use its nested maximal subgroups to rule out increasing
-chains. The smallest member of the family is $G_3$, of order $419904$.
+The group $G_p$ is not a modification of Kohler's example
+\cite[Section~4, Theorem~4.1]{Kohler1964}: it is Kohler's group for $t=2$,
+written as a group of matrices (see Section~\ref{sec:construction}). From
+Kohler we take the group itself and two facts proved there about it: every
+maximal subgroup has prime or prime-square index, while the subgroup
+$N=Z\rtimes H$ of Section~\ref{sec:construction} has a maximal subgroup of
+index $p^4$, so bounds on maximal-subgroup indices need not pass to
+subgroups. New here are the matrix realization, the maximal-index spectra
+and conjugacy data of the intermediate subgroups $M_X$, $M_Y$ and $N$
+(Lemma~\ref{lem:spectra}), the obstruction of Proposition~\ref{prop:trap},
+and its application to increasing chains. The smallest member of the family
+is $G_3$, of order $419904$.
 
 The reason for the obstruction is that a four-dimensional irreducible
 commutator layer lies in the Frattini subgroup of the normal $p$-subgroup.
@@ -133,7 +138,7 @@ At $N$, the bound $p^2$ excludes the index $p^4$, leaving only $2$.
 This would make $N$ a $2$-group, contrary to $p\mid\lvert N\rvert$.
 \end{proof}
 
-\section{The construction}
+\section{The construction}\label{sec:construction}
 
 Fix an odd prime $p$, put $F=\F_p$, and let
 \[
@@ -190,6 +195,23 @@ the other two. An $H$-invariant subspace of $Z\cong M_2(F)$ is therefore
 stable under all left and right matrix multiplications. Any nonzero matrix
 in such a subspace yields every matrix unit, so the subspace is all of $Z$.
 Thus the required irreducible dimensions are $2,2,4$.
+
+This is Kohler's group for $t=2$. He takes the free product $A_1*A_2$ of
+the elementary abelian groups $A_1=\langle a_1,b_1\rangle$ and
+$A_2=\langle a_2,b_2\rangle$ of order $p^2$, factors out the third term
+$\Gamma_3$ of its lower central series, and lets $H_1\times H_2$ act, where
+$H_1$ and $H_2$ act on $A_1$ and $A_2$, respectively, as the dihedral group
+of order $8$ of signed permutations of the two generators, and trivially on
+the other factor. Sending $a_1,b_1$ to the elements $\ell(x,0,0)$ with $x$ the
+standard basis vectors, and $a_2,b_2$ likewise to elements of $Y$, defines a
+surjection $(A_1*A_2)/\Gamma_3\to L$, since $L$ has class $2$ and is
+generated by $X$ and $Y$. Its domain has order at most $p^8$: its
+abelianization has order $p^4$, and its derived group is generated by the
+four commutators $[u,v]$ with $u\in\{a_1,b_1\}$ and $v\in\{a_2,b_2\}$,
+which are central of order dividing $p$.
+Hence the map is an isomorphism. Since $D$ consists of the signed
+permutation matrices, it carries the action of $H_1\times H_2$ to that of
+$H$, and so identifies Kohler's group with $G_p$.
 
 To compute the maximal indices, we use a standard consequence of
 Schur--Zassenhaus. If $V$ is an elementary abelian $p$-group and $H$ is a
@@ -299,10 +321,14 @@ responsibility for the manuscript.
 
 \section*{Conflict of interest}
 
-On behalf of all authors, the corresponding author states that there is no
-conflict of interest.
+The author states that there is no conflict of interest.
 
 \begin{thebibliography}{9}
+
+\bibitem{Huppert1967}
+B. Huppert,
+\emph{Endliche Gruppen I},
+Grundlehren Math. Wiss. \textbf{134}, Springer, Berlin, 1967.
 
 \bibitem{Kohler1964}
 J. Kohler,
